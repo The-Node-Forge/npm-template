@@ -25,6 +25,8 @@ To use this template, follow these steps:
 3. **Update the package checks** in `tests/package/`:
    - `exports.json` → the function names your package exports.
    - `isolated.ts` → import from your package name, the way a consumer would.
+   - `consumer-dev-deps.json` (optional) → packages a real consumer already has, e.g.
+     `["@types/node@22"]` when your public types use Node types.
 4. **Install dependencies and build**:
    ```sh
    npm install
