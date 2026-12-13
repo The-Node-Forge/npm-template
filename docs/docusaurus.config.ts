@@ -32,11 +32,6 @@ const config: Config = {
           editUrl: 'https://github.com/The-Node-Forge/npm-template/tree/main/docs/',
         },
         blog: false,
-          editUrl: 'https://github.com/The-Node-Forge/npm-template/tree/main/docs/',
-          onInlineTags: 'warn',
-          onInlineAuthors: 'warn',
-          onUntruncatedBlogPosts: 'warn',
-        },
         theme: {
           customCss: require.resolve('./src/css/custom.css'),
         },
