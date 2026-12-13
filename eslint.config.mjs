@@ -19,7 +19,7 @@ const compat = new FlatCompat({
 
 export default [
   {
-    ignores: ['docs/**', 'dist/**', 'coverage/**'],
+    ignores: ['docs/**', 'dist/**', 'coverage/**', 'tests/package/**'],
   },
   ...fixupConfigRules(
     compat.extends(
