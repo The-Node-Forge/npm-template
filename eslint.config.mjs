@@ -64,7 +64,6 @@ export default [
       'keyword-spacing': ['error', { before: true, after: true }], // Space around keywords
       'space-infix-ops': ['error', { int32Hint: false }], // Space around operators
       semi: ['error', 'always'],
-      'no-magic-numbers': ['error', { ignore: [0, 1] }],
       'import/order': [
         'error',
         {
