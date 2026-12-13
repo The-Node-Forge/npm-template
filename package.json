@@ -1,6 +1,7 @@
 {
   "name": "@the-node-forge/my-npm-package",
   "version": "1.0.0",
+  "private": true,
   "description": "A fully-configured TypeScript NPM package template with built-in CI/CD, automated tests, ESLint, Prettier, and Docusaurus documentation. Get started quickly with best practices for package development",
   "type": "module",
   "exports": {

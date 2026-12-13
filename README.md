@@ -19,6 +19,7 @@ To use this template, follow these steps:
 
 1. **Create a new repo from this template** (GitHub → "Use this template").
 2. **Update `package.json`**:
+   - Remove `"private": true` (it stops the template itself from being published).
    - `"name"` → your package name, e.g. `@the-node-forge/my-package`.
    - `"description"`, `"keywords"`, `"author"` and `"repository"`.
 3. **Update the package checks** in `tests/package/`:
