@@ -27,6 +27,11 @@ const dir = mkdtempSync(path.join(tmpdir(), 'tarball-consumer-'));
 const run = (cmd, args, cwd = dir) =>
   execFileSync(cmd, args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] }).toString();
 const firstLine = (text) => `${text}`.trim().split('\n')[0];
+const errorLine = (text) =>
+  `${text}`
+    .split('\n')
+    .find((l) => /^\w*Error: /.test(l))
+    ?.trim() ?? firstLine(text);
 
 const failures = [];
 try {
@@ -78,7 +83,7 @@ try {
         stdio: ['ignore', 'pipe', 'pipe'],
       });
     } catch (err) {
-      failures.push(`${label}(): ${firstLine(err.stderr)}`);
+      failures.push(`${label}(): ${errorLine(err.stderr)}`);
     }
   }
 
