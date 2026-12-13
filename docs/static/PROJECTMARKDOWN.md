@@ -1,5 +1,5 @@
 <div align="center">
-   
+
   <h2 style={{ fontSize: '2rem', color: 'var(--ifm-color-primary)', textAlign: 'center' }}>
     NPM-Template
   </h2>
