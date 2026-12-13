@@ -1,4 +1,4 @@
-import { greet } from '../src/index';
+import { greet } from '../src/index.js';
 
 describe('greet function', () => {
   it('should return a greeting message', () => {

@@ -2,14 +2,15 @@ name: Deploy Docusaurus Docs to GitHub Pages
 
 on:
   push:
-    branches:
-      - main
-  workflow_dispatch: # Allows manual deployment
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: write # pushes the built site to gh-pages
+
+concurrency:
+  group: deploy-docs
+  cancel-in-progress: true
 
 jobs:
   deploy:
@@ -17,23 +18,23 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 18
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            docs/package-lock.json
 
-      - name: Install Root Dependencies
-        run: npm install
-
-      - name: Install Docusaurus Dependencies
+      - name: Install Dependencies
         run: |
-          cd docs
-          npm install
-
-      - name: Generate API Docs
-        run: npm run docs:generate
+          npm ci
+          npm ci --prefix docs
 
       - name: Build Docusaurus
         run: npm run docs:build
@@ -43,9 +44,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cd docs/build
-          git init
+          git init -q
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add .
-          git commit -m "Deploy Docusaurus docs"
-          git push --force https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git HEAD:gh-pages
+          git commit -qm "Deploy Docusaurus docs"
+          git push --force https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git HEAD:gh-pages

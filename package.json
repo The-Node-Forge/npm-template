@@ -2,8 +2,23 @@
   "name": "@the-node-forge/my-npm-package",
   "version": "1.0.0",
   "description": "A fully-configured TypeScript NPM package template with built-in CI/CD, automated tests, ESLint, Prettier, and Docusaurus documentation. Get started quickly with best practices for package development",
-  "main": "src/index.ts",
-  "types": "dist/index.d.ts",
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
   "scripts": {
     "test": "jest",
     "test:watch": "jest --watch",
@@ -13,7 +28,12 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "prepublishOnly": "npm run build",
-    "build": "tsc",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run clean && npm run build:esm && npm run build:cjs",
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "build:cjs": "tsc -p tsconfig.cjs.json && echo '{\"type\":\"commonjs\"}' > dist/cjs/package.json",
+    "test:package": "npm run build && node scripts/verify-tarball.mjs",
     "docs:generate": "typedoc --plugin typedoc-plugin-markdown --out docs/api src/index.ts",
     "docs:build": "npm run docs:generate && cd docs && npm run build",
     "docs:start": "npm run docs:generate && cd docs && npm start",
@@ -22,7 +42,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/The-Node-Forge/npm-template"
+    "url": "git+https://github.com/The-Node-Forge/npm-template.git"
   },
   "keywords": [
     "express",
@@ -34,9 +54,12 @@
     "url": "https://github.com/your-name"
   },
   "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": false,
   "files": [
-    "dist",
-    "README.md"
+    "dist"
   ],
   "devDependencies": {
     "@eslint/compat": "^1.2.5",
