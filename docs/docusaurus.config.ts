@@ -31,12 +31,7 @@ const config: Config = {
           sidebarPath: require.resolve('./sidebars.ts'),
           editUrl: 'https://github.com/The-Node-Forge/npm-template/tree/main/docs/',
         },
-        blog: {
-          showReadingTime: true,
-          feedOptions: {
-            type: ['rss', 'atom'],
-            xslt: true,
-          },
+        blog: false,
           editUrl: 'https://github.com/The-Node-Forge/npm-template/tree/main/docs/',
           onInlineTags: 'warn',
           onInlineAuthors: 'warn',
@@ -71,8 +66,6 @@ const config: Config = {
           position: 'left',
           label: 'API',
         },
-        // uncomment to enable blogs
-        // { to: '/blog', label: 'Blog', position: 'left' },
         {
           href: 'https://github.com/The-Node-Forge/npm-template',
           label: 'GitHub',
