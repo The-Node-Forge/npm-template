@@ -63,14 +63,20 @@ try {
     }
   }
 
-  const check = `const missing = ${JSON.stringify(expected)}.filter((n) => typeof m[n] !== 'function');
+  // values go in through env so nothing from package.json is spliced into the code
+  const check = `const missing = JSON.parse(process.env.EXPECTED).filter((n) => typeof m[n] !== 'function');
     if (missing.length) throw new Error('missing exports: ' + missing.join(', '));`;
+  const env = { ...process.env, PKG: pkg.name, EXPECTED: JSON.stringify(expected) };
   for (const [label, code] of [
-    ['import', `import(${JSON.stringify(pkg.name)}).then((m) => { ${check} })`],
-    ['require', `const m = require(${JSON.stringify(pkg.name)}); ${check}`],
+    ['import', `import(process.env.PKG).then((m) => { ${check} })`],
+    ['require', `const m = require(process.env.PKG); ${check}`],
   ]) {
     try {
-      run('node', ['--input-type=commonjs', '-e', code]);
+      execFileSync('node', ['--input-type=commonjs', '-e', code], {
+        cwd: dir,
+        env,
+        stdio: ['ignore', 'pipe', 'pipe'],
+      });
     } catch (err) {
       failures.push(`${label}(): ${firstLine(err.stderr)}`);
     }
